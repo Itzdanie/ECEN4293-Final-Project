@@ -11,6 +11,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import base64
+
 import streamlit as st
 
 from winprob import predict as P
@@ -40,6 +42,55 @@ ROLE_NAMES = {"ctrl": "Controllers", "duel": "Duelists", "init": "Initiators", "
 DEFAULT_AGENTS = ["omen", "raze", "jett", "sova", "cypher"]
 BUY_RULE = "Eco under 5k, Semi-eco under 10k, Semi-buy under 15k, Full buy from 15k (team total)."
 TEAMS = {"a": "Your team", "b": "Enemy team"}
+# Agent icons from valorant-api.com (unofficial community API); agent art (c) Riot Games.
+AGENT_ICON_DIR = Path(__file__).parent / "assets" / "agents"
+
+# Clickable agent icons, one row per role. Click toggles a pick; right-click toggles that agent's
+# ult ready (and picks it). Comes back as state "lineup" = {"picked": [...], "ready": [...]}.
+AGENT_PICKER = st.components.v2.component(
+    "agent_picker",
+    css="""
+.row { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.row span { width: 92px; font: 14px sans-serif; color: var(--st-text-color); opacity: .7; }
+img { width: 44px; height: 44px; border-radius: 8px; cursor: pointer; border: 2px solid transparent;
+      filter: grayscale(1); opacity: .35; }
+img.on { filter: none; opacity: 1; border-color: var(--st-primary-color); }
+img.ult { border-color: #E8894A; box-shadow: 0 0 0 2px #E8894A, 0 0 14px #E8894A; }
+""",
+    js="""
+export default function ({ data, parentElement, setStateValue }) {
+  const picked = (parentElement.picked ??= new Set(data.picked));
+  const ready = (parentElement.ready ??= new Set(data.ready));
+  const send = () => setStateValue("lineup", { picked: [...picked], ready: [...ready] });
+  parentElement.querySelector(".picker")?.remove();
+  const root = parentElement.appendChild(document.createElement("div"));
+  root.className = "picker";
+  for (const [role, agents] of data.rows) {
+    const row = root.appendChild(document.createElement("div"));
+    row.className = "row";
+    row.appendChild(document.createElement("span")).textContent = role;
+    for (const [name, label, src] of agents) {
+      const img = row.appendChild(document.createElement("img"));
+      Object.assign(img, { src, alt: label, title: label });
+      const paint = () => {
+        img.classList.toggle("on", picked.has(name));
+        img.classList.toggle("ult", ready.has(name));
+      };
+      paint();
+      img.onclick = () => {
+        if (picked.delete(name)) ready.delete(name); else picked.add(name);
+        paint(); send();
+      };
+      img.oncontextmenu = (e) => {
+        e.preventDefault();
+        if (!ready.delete(name)) { ready.add(name); picked.add(name); }
+        paint(); send();
+      };
+    }
+  }
+}
+""",
+)
 
 
 def _pct(p: float) -> str:
@@ -108,23 +159,29 @@ def _credits(team: str, key: str) -> float:
     return float(bank)
 
 
+@st.cache_data(show_spinner=False)
+def _icon_uri(agent: str) -> str:
+    return "data:image/png;base64," + base64.b64encode((AGENT_ICON_DIR / f"{agent}.png").read_bytes()).decode()
+
+
 def _agent_picker(team: str) -> tuple[list[str] | None, list[str] | None, bool]:
-    """Optional five-agent picker grouped by role, then which of the five have
-    their ult ready. Returns (agents, ready, complete)."""
+    """Optional five-agent picker (click the icons, grouped by role), then which
+    of the five have their ult ready. Returns (agents, ready, complete)."""
     if not st.checkbox(f"Name {TEAMS[team].lower()}'s five agents", key=f"{team}_named"):
         return None, None, True
-    picked = []
-    for role in ROLES:
-        options = [a for a in AGENTS if role_of(AGENT_SUBROLE[a]) == role]
-        default = [a for a in DEFAULT_AGENTS if a in options]
-        picked += st.pills(ROLE_NAMES[role], options, selection_mode="multi", default=default,
-                           format_func=str.title, key=f"{team}_{role}") or []
+    rows = [(ROLE_NAMES[r], [(a, a.title(), _icon_uri(a)) for a in AGENTS if role_of(AGENT_SUBROLE[a]) == r])
+            for r in ROLES]
+    key = f"{team}_agents"
+    start = {"picked": DEFAULT_AGENTS, "ready": []}
+    current = st.session_state.get(key, {}).get("lineup", start)  # seeds a re-mounted picker
+    st.caption("Click an agent to pick it. Right-click to mark its ult ready (orange glow).")
+    lineup = AGENT_PICKER(key=key, data={"rows": rows, **current},
+                          default={"lineup": start}, on_lineup_change=lambda: None).lineup
+    picked = [a for a in AGENTS if a in lineup["picked"]]
     if len(picked) != 5:
         st.warning(f"{TEAMS[team]}: pick exactly five agents ({len(picked)} picked).")
         return None, None, False
-    ready = st.pills(f"{TEAMS[team]}: ults ready", picked, selection_mode="multi", format_func=str.title,
-                     key=f"{team}_ready") or []
-    return picked, ready, True
+    return picked, [a for a in picked if a in lineup["ready"]], True
 
 
 def tier2_inputs() -> dict:

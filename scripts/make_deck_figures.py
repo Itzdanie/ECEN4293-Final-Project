@@ -12,6 +12,7 @@ from matplotlib.colors import LinearSegmentedColormap
 
 from winprob import predict as P
 from winprob.economy.buy_type import BUY_TYPES
+from winprob.numerics.convergence import log_log_slope
 from winprob.tier1.convergence import convergence_study
 from winprob.tier1.exact import solve_linear_system
 from winprob.tier2.economy_data import ROUND_WIN_RATE
@@ -66,12 +67,17 @@ cb.set_ticklabels(["0%", "25%", "50%", "75%", "100%"])
 save(fig, "tier1_heatmap.png")
 
 # 2. Monte Carlo convergence (Requirement 6)
-res = convergence_study(0.55, "atk", 5, 8, n_trials=10, rng=np.random.default_rng(1))
-ns, err, slope = res["ns"], res["mean_errors"], res["slope"]
+# One run's slope is noisy (about -0.41 to -0.58 from seed to seed), so average
+# the error curves of 100 runs and fit the slope of the average. Takes a few minutes.
+runs = [convergence_study(p, "atk", 5, 8, n_trials=10, rng=np.random.default_rng(10_000 + k)) for k in range(100)]
+ns = runs[0]["ns"]
+err = np.mean([r["mean_errors"] for r in runs], axis=0)
+slope = log_log_slope(ns, err)[0]
 fig, ax = plt.subplots(figsize=(9.2, 6.2))
 ref = err[0] * (ns / ns[0]) ** -0.5
 ax.loglog(ns, ref, "--", color=MUTED, lw=1.5, label="Theory: slope −0.5")
-ax.loglog(ns, err, "o-", color=ACCENT, lw=2.5, ms=8, label=f"Measured: slope {slope:.2f}")
+ax.loglog(ns, err, "o-", color=ACCENT, lw=2.5, ms=8,
+          label="Measured, 100-run average: slope " + f"{slope:.2f}".replace("-", "−"))
 ax.set_xlabel("Number of simulated maps, N")
 ax.set_ylabel("Mean absolute error vs exact")
 ax.grid(True, which="major", color=GRID, lw=0.8)
