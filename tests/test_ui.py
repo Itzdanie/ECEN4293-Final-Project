@@ -87,7 +87,9 @@ def test_tier_3_agent_picker_and_ready_ults_reach_the_model():
     at.checkbox(key="a_named").set_value(True).run()
     at.number_input(key="score_a").set_value(5).run()
     at.number_input(key="score_b").set_value(5).run()
-    at.pills(key="a_ready").set_value(["omen", "raze"]).run()
+    at.session_state["a_agents"] = {"lineup": {"picked": ["omen", "raze", "jett", "sova", "cypher"],
+                                               "ready": ["omen", "raze"]}}  # right-clicked
+    at.run()
     at.button(key="run").click().run()
     assert not at.exception and not at.error
 
@@ -152,7 +154,8 @@ def test_tier_3_run_is_disabled_until_five_agents_are_picked():
     at = fresh()
     at.segmented_control(key="tier").set_value(3).run()
     at.checkbox(key="a_named").set_value(True).run()
-    at.pills(key="a_duel").set_value(["raze"]).run()  # drops jett: four agents
+    at.session_state["a_agents"] = {"lineup": {"picked": ["omen", "raze", "sova", "cypher"], "ready": []}}
+    at.run()
     assert at.button(key="run").disabled
     assert any("pick exactly five" in w.value for w in at.warning)
 
