@@ -7,8 +7,8 @@ import pandas as pd
 
 from winprob.ults.roles import check_known_agents
 
-# rounds the export zeroes out (chiro.gg reconstruction bug, confirmed by
-# their dev) - excluded from every ults-aware fit, like pistols and OT.
+# rounds the export zeroes out (chiro.gg reconstruction artifact)
+# - excluded from every ults-aware fit, like pistols and OT.
 EXCLUDED_ROUNDS = (12, 24)
 
 

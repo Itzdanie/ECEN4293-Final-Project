@@ -5,7 +5,7 @@ credits, buy type and loss streak.
 Team A is whichever team attacks in the match's first round, so
 ``a_started = "atk"``. The win probability uses Tier 1's exact answer (score
 and side only) at the map's even-gear attacker round-win rate from the
-Phase 5 fit, so it shows how the *scoreline* moved the odds, not economy.
+fitted round-win model, so it shows how the *scoreline* moved the odds, not economy.
 """
 
 from __future__ import annotations

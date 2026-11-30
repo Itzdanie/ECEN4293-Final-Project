@@ -7,7 +7,7 @@ ult-readiness export.
 ``delta_ready[agent]`` is (attackers with that agent's ult ready) minus
 (defenders with it ready) at the start of the round - *ready*, not *spent*,
 because readiness is a state while spending is the team's choice
-(CLAUDE.md). The per-agent effect is built from three shrunk layers:
+(project spec). The per-agent effect is built from three shrunk layers:
 
     effect[agent] = role + sub_role deviation + agent deviation
 
@@ -43,7 +43,7 @@ def build_ult_training_table(
     ult_rows: pd.DataFrame,
     tiers: tuple[str, ...] = DEFAULT_TIERS,
 ) -> pd.DataFrame:
-    """The Phase 5 training table, restricted to rounds where both teams
+    """The round-win training table, restricted to rounds where both teams
     have a complete ult record, plus one ``delta_<agent>`` column per agent
     (attacker ready count minus defender ready count for that agent).
 

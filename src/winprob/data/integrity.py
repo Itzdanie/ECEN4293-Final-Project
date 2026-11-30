@@ -9,7 +9,7 @@ def filter_recorded(rounds: pd.DataFrame) -> pd.DataFrame:
     """Drop rounds VLR has no event log for (``recorded == 0``).
 
     Round winners are fine on the dropped rows; only economy and kill
-    figures need this filter (CLAUDE.md, Rounds dataset notes).
+    figures need this filter (Rounds dataset notes).
     """
     return rounds.loc[rounds["recorded"] == 1]
 

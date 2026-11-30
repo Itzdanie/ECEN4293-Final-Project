@@ -1,4 +1,4 @@
-"""The Phase 5 round-win model's real fitted coefficients, hardcoded here
+"""The round-win model's real fitted coefficients, hardcoded here
 so Tier 3 doesn't need to refit on every run (same pattern as Tier 2's
 ``economy_data`` module).
 
@@ -66,7 +66,7 @@ POOL_AVERAGE_MAP_EFFECT = sum(
 
 
 def default_p_atk(map_name: str | None = None) -> float:
-    """P(attackers win a round) between evenly-geared teams, from the Phase 5
+    """P(attackers win a round) between evenly-geared teams, from the
     fit: the base intercept plus that map's effect (or the pool average).
     The natural default round-win rate for Tier 1 when none is given."""
     effect = POOL_AVERAGE_MAP_EFFECT if map_name is None else MAP_EFFECTS[map_name]

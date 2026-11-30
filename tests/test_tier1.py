@@ -80,7 +80,7 @@ def test_overtime_is_half_when_round_win_is_symmetric():
 @pytest.mark.parametrize("a_started", A_STARTED_VALUES)
 def test_overtime_matches_hand_derived_closed_form(p_atk, a_started):
     # Re-derive the pair probabilities by hand, independent of winprob.tier1.overtime,
-    # to check the implementation against CLAUDE.md's formula rather than against itself.
+    # to check the implementation against the project spec's formula rather than against itself.
     side_a_round1 = other_side(a_started)  # one half-swap already happened by total=24
     side_a_round2 = other_side(side_a_round1)  # overtime swaps every round
 

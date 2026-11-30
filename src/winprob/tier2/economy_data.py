@@ -20,7 +20,7 @@ from winprob.economy.buy_type import BUY_TYPES
 #     matching Full buy-vs-Full buy's real 50.1% for the one mirror that
 #     *does* have enough rounds.
 #   - Eco-vs-Semi-eco / Semi-eco-vs-Eco: neither direction has enough
-#     rounds (40 and 13 respectively). Filled from the Phase 5 logistic
+#     rounds (40 and 13 respectively). Filled from the fitted logistic
 #     model instead (mean loadout per bucket, map-weighted), with the two
 #     directions forced to sum to 1 so the chain stays consistent. This is
 #     the only place the model is used as a fallback - everywhere else,

@@ -1,5 +1,5 @@
 """Economy constants, checked against patch notes and against the real
-data (CLAUDE.md requires both).
+data (the project spec requires both).
 
 Validation method: reconstructed each team's per-round income as
 ``(next round's spent + bank) - this round's bank`` from Buys, then

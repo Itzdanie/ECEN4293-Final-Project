@@ -83,7 +83,7 @@ def test_a_bigger_loadout_edge_increases_the_attackers_win_probability():
 
 
 def test_ult_boost_sensitivity_sweep_is_monotonic():
-    # CLAUDE.md asks for a sensitivity analysis from 0 up to the
+    # The project spec asks for a sensitivity analysis from 0 up to the
     # lift_pp-derived logit boost - checked in isolation (one round),
     # since over a full match the effect dilutes the same way the
     # economy's initial lump-sum advantage does (see memory/writeup).

@@ -3,7 +3,7 @@ maximum likelihood (Newton/IRLS), from the training table in
 :mod:`winprob.regression.dataset`.
 
 No ults term: the round-level data doesn't say who had an ult ready each
-round (CLAUDE.md's "Open decision: ultimates" - Daniel's call was to fit
+round (the project spec's "Open decision: ultimates" - the decision was to fit
 without it here and set Tier 3's ult effect from the ``lift_pp`` data
 instead).
 """

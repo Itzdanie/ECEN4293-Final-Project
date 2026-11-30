@@ -1,6 +1,6 @@
 """Agent -> sub-role -> role grouping for ultimates.
 
-The sub-role groups are Daniel's own, chosen by how each ult is actually
+The sub-role groups are our own, chosen by how each ult is actually
 used (e.g. "dive" duelist ults are kill-oriented, "flex" ones set up the
 team). They form the middle layer of the hierarchy the win-boost fit
 shrinks through: agent -> sub-role -> role. A sub-role's name starts with

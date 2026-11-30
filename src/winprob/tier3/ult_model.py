@@ -7,7 +7,7 @@ the slot last emptied) and ``post_spend`` (True if it emptied by using the
 ult, False if by a half starting). Per round:
 
 1. Readiness at the *start* of the round is what shifts the round-win
-   logit (each ready ult adds its agent's ``boost``; CLAUDE.md: readiness,
+   logit (each ready ult adds its agent's ``boost``; per the project spec, readiness,
    not spending, is the regressor).
 2. Each ready ult is used with that agent's ``use_prob``. A used ult is
    empty next round (the real data never shows a spent ult ready next

@@ -6,7 +6,7 @@ from winprob.numerics.logistic import fit_gradient_descent, fit_newton, log_like
 
 def _synthetic_rounds(n=20_000, true_beta=(0.1, 0.6, 0.25), seed=0):
     """20,000 synthetic rounds from a known beta: intercept, Delta-loadout
-    (scaled), Delta-ults - the "full model with ults" CLAUDE.md asks
+    (scaled), Delta-ults - the "full model with ults" the project spec asks
     Requirement 8 to recover."""
     rng = np.random.default_rng(seed)
     delta_loadout = rng.normal(0, 2, n)
