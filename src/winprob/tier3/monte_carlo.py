@@ -1,13 +1,13 @@
 """Tier 3 Monte Carlo: Tier 1's score/side state, plus exact credits,
 survivors, and ults ready (0-5) per team. Monte Carlo only - too many
-combinations to enumerate exactly (CLAUDE.md).
+combinations to enumerate exactly (project spec).
 
 Each round, a team's spend is decided directly from its current bank
 (classified into a real buy-type bucket), and its *effective* loadout adds
 real "free" carried-over value for each surviving player from last round
 (bank alone can't tell "broke with 4 survivors" apart from "broke and
 wiped," but those are very different positions). That effective loadout
-feeds the Phase 5 regression (plus an ult-use boost on the logit) to get a
+feeds the fitted round-win regression (plus an ult-use boost on the logit) to get a
 round-win probability, oriented by which side team A is on (reusing Tier
 1's side rules exactly). Credits, survivors, and effectively the economy
 all reset at the real pistol rounds and in overtime, matching how the
@@ -218,7 +218,7 @@ def simulate_win_probability(
 
             p_atk_wins = _sigmoid(logit)
             p_a_wins_round = np.where(a_is_atk, p_atk_wins, 1.0 - p_atk_wins)
-            # pistol rounds are ~50/50 regardless of buy (CLAUDE.md) - not
+            # pistol rounds are ~50/50 regardless of buy (project spec) - not
             # run through the regression at all.
             p_a_wins_round = np.where(pistol, 0.5, p_a_wins_round)
         else:

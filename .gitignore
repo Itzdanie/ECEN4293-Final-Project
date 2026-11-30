@@ -4,7 +4,3 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 build/
-NOTES.md
-Handoff.md
-graphify-out/
-.claude/

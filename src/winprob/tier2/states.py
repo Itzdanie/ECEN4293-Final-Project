@@ -25,7 +25,7 @@ State = tuple[int, int, str, str, int, int]
 
 def is_pistol_next(score_a: int, score_b: int) -> bool:
     """True when the upcoming round is round 13 - a pistol round, where
-    buy type doesn't apply and the round is a coin flip (CLAUDE.md)."""
+    buy type doesn't apply and the round is a coin flip (project spec)."""
     return score_a + score_b == ROUNDS_PER_HALF
 
 

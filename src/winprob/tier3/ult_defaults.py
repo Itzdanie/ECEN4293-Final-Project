@@ -6,7 +6,7 @@ From the per-player ult-readiness export (17,770 gun rounds, 1,086 matches,
 league + international; rounds 12/24, pistols, OT and incomplete team-rounds
 excluded). Penalties chosen by 5-fold CV over matches: lam_sub = 30000
 (the top of the grid, i.e. the sub-role layer shrinks to ~0 - the data
-cannot separate Daniel's sub-roles from their parent role) and lam_agent = 300.
+cannot separate the sub-roles from their parent role) and lam_agent = 300.
 
 ``AGENT_PARAMS[agent] = (charge_scale, use_prob, boost)``:
 

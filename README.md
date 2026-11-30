@@ -116,3 +116,5 @@ pytest
 - Valorant and all of its art, including the agent and map images used in
   the app and the presentation, are the property of Riot Games. This project
   isn't endorsed by or affiliated with Riot Games.
+- I wrote this README with AI and reviewed it, but it may still contain mistakes. 
+  Don't assume everything in it is correct.

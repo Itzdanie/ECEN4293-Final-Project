@@ -1,7 +1,7 @@
 """Tier 3's buy policy, survivor carryover, and round income.
 
 The buy decision is driven directly by a team's actual current bank
-(classified into Eco/Semi-eco/Semi-buy/Full buy via Phase 4's real
+(classified into Eco/Semi-eco/Semi-buy/Full buy via the real
 thresholds), not a historical average of what similar teams did -
 Tier 2 had to rely on the latter since it doesn't track exact credits,
 but Tier 3 does, so bank itself is the more complete signal. Survivors
@@ -97,7 +97,7 @@ def apply_round_income(
     buy buckets it gave attackers ~+1.7k of loadout per round against
     +0.13k to +0.34k in the real data, on top of the attacker edge already
     in the fitted intercept (a double count). Without it the simulated gap
-    is +0.18k / +0.26k, matching the real data. See NOTES.md.
+    is +0.18k / +0.26k, matching the real data.
     """
     bonus = np.where(won, TEAM_ROUND_WIN_REWARD, _LOSS_BONUS_ARRAY[streak_after])
     kills_mean = np.where(won, MEAN_KILLS_IF_WON, MEAN_KILLS_IF_LOST)
