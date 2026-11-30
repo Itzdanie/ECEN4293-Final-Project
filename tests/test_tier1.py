@@ -148,13 +148,22 @@ def test_map_winner_requires_two_round_margin_in_overtime():
     assert map_winner(13, 5) == 1.0  # clinched in regulation, no OT margin rule needed
 
 
-# --- Monte Carlo smoke test -------------------------------------------------
+# --- Requirement 5 (Tier 1 half): MC within 2 pp of exact at N = 100,000 ---
+
+# 10+ states: early, mid, lopsided, both halves, match point and the
+# overtime entry, each run on both starting sides.
+MC_STATES = [
+    (0, 0), (3, 8), (8, 3), (5, 5), (11, 5), (5, 11),
+    (10, 8), (7, 9), (12, 11), (11, 12), (12, 12),
+]
 
 
-@pytest.mark.parametrize("score_a,score_b", [(0, 0), (10, 8), (12, 12)])
-def test_monte_carlo_is_close_to_exact(score_a, score_b):
+@pytest.mark.parametrize("a_started", ["atk", "def"])
+@pytest.mark.parametrize("score_a,score_b", MC_STATES)
+def test_monte_carlo_matches_exact_within_two_points(score_a, score_b, a_started):
+    p_atk = 0.55
+    exact = solve_linear_system(p_atk, a_started)[(score_a, score_b)]
     rng = np.random.default_rng(0)
-    exact = solve_linear_system(0.5, "atk")[(score_a, score_b)]
-    p_hat, ci_low, ci_high = simulate_win_probability(0.5, "atk", score_a, score_b, 20_000, rng)
+    p_hat, ci_low, ci_high = simulate_win_probability(p_atk, a_started, score_a, score_b, 100_000, rng)
     assert abs(p_hat - exact) < 0.02
     assert ci_low <= p_hat <= ci_high
